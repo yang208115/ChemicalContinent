@@ -1,0 +1,32 @@
+[project]
+name = "chemical-continent"
+version = "2.0.0"
+description = "化学大陆 (Chemical Continent) — 基于 pygame-scene 与 uv 重写的化学科普学习小游戏"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pygame-ce>=2.5.0",
+]
+
+[project.scripts]
+chemical-continent = "chemical_continent.app:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chemical_continent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

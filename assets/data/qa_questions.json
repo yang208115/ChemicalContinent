@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "question": "中和反应一定会释放热量",
+    "answer": true,
+    "explanation": "酸与碱发生中和反应生成盐和水，通常伴随着热量释放（放热反应）。"
+  },
+  {
+    "id": 2,
+    "question": "在中和反应中，生成水所需的氢离子来源于碱",
+    "answer": false,
+    "explanation": "中和反应中，氢离子 (H+) 来源于酸，氢氧根离子 (OH-) 来源于碱。"
+  },
+  {
+    "id": 3,
+    "question": "硫酸与氢氧化钠反应能够产生硫酸钠和水",
+    "answer": true,
+    "explanation": "反应方程式为 H2SO4 + 2NaOH = Na2SO4 + 2H2O，属于经典中和反应。"
+  },
+  {
+    "id": 4,
+    "question": "中和反应后的溶液 pH 值一定是 7",
+    "answer": false,
+    "explanation": "若酸或碱过量，或生成的盐发生水解，反应后溶液 pH 不一定等于 7。"
+  },
+  {
+    "id": 5,
+    "question": "中和反应一定产生盐和水",
+    "answer": true,
+    "explanation": "由定义可知，酸与碱作用生成盐和水的反应叫做中和反应。"
+  },
+  {
+    "id": 6,
+    "question": "氧气在常温常压下是一种无色、无味的气体",
+    "answer": true,
+    "explanation": "通常状况下氧气无色无味，液态氧呈淡蓝色。"
+  },
+  {
+    "id": 7,
+    "question": "硝酸是一种常见无机酸",
+    "answer": true,
+    "explanation": "硝酸 (HNO3) 是实验室三大强无机酸（硫酸、盐酸、硝酸）之一。"
+  },
+  {
+    "id": 8,
+    "question": "铝在空气中容易被氧化",
+    "answer": true,
+    "explanation": "铝化学性质较活泼，在空气中易与氧气反应形成致密的 Al2O3 保护膜。"
+  },
+  {
+    "id": 9,
+    "question": "氯气是一种具有强烈刺激性气味的气体",
+    "answer": true,
+    "explanation": "氯气 (Cl2) 呈黄绿色，密度比空气大，具有强烈刺激性气味。"
+  },
+  {
+    "id": 10,
+    "question": "氯化钠是日常生活中食盐的主要成分",
+    "answer": true,
+    "explanation": "氯化钠 (NaCl) 俗称食盐的主要成分，广泛用于调味和生理盐水。"
+  },
+  {
+    "id": 11,
+    "question": "氧化铁的化学式是 FeO",
+    "answer": false,
+    "explanation": "氧化铁中铁显 +3 价，化学式为 Fe2O3；FeO 是氧化亚铁。"
+  },
+  {
+    "id": 12,
+    "question": "硫化氢气体具有刺激性的臭鸡蛋气味",
+    "answer": true,
+    "explanation": "硫化氢 (H2S) 为无色、剧毒气体，典型特征是臭鸡蛋气味。"
+  },
+  {
+    "id": 13,
+    "question": "二氧化碳是一种无色、无味的气体",
+    "answer": true,
+    "explanation": "常温常压下 CO2 无色无味，不燃烧也不支持一般可燃物燃烧。"
+  },
+  {
+    "id": 14,
+    "question": "氢气的密度比空气小，在空气中会向上飘浮",
+    "answer": true,
+    "explanation": "氢气是密度最小的气体（约 0.089 g/L），远小于空气密度。"
+  },
+  {
+    "id": 15,
+    "question": "硝酸铜溶液呈蓝色",
+    "answer": true,
+    "explanation": "水溶液中含有的水合铜离子 Cu2+ 使硝酸铜溶液呈现典型蓝色。"
+  },
+  {
+    "id": 16,
+    "question": "碳酸氢钠与醋酸反应会产生二氧化碳气体",
+    "answer": true,
+    "explanation": "小苏打 (NaHCO3) 与醋酸反应会迅速生成醋酸钠、水和大量 CO2 气泡。"
+  },
+  {
+    "id": 17,
+    "question": "石膏是硫酸钙的水合物",
+    "answer": true,
+    "explanation": "生石膏的化学式为 CaSO4·2H2O，熟石膏为 2CaSO4·H2O，均为硫酸钙水合物。"
+  },
+  {
+    "id": 18,
+    "question": "二氧化碳能使澄清石灰水变浑浊",
+    "answer": true,
+    "explanation": "CO2 与 Ca(OH)2 反应生成难溶于水的碳酸钙沉淀 CaCO3。"
+  },
+  {
+    "id": 19,
+    "question": "碳酸钠与盐酸反应会生成氯化钠、水和二氧化碳",
+    "answer": true,
+    "explanation": "Na2CO3 + 2HCl = 2NaCl + H2O + CO2↑。"
+  },
+  {
+    "id": 20,
+    "question": "氧化铁属于金属单质，具有良好的导电性和延展性",
+    "answer": false,
+    "explanation": "氧化铁 (Fe2O3) 是由铁和氧组成的金属氧化物，属于化合物而非单质。"
+  },
+  {
+    "id": 21,
+    "question": "生石灰 (CaO) 与水反应会放出大量热并生成氢氧化钙",
+    "answer": true,
+    "explanation": "CaO + H2O = Ca(OH)2 是剧烈放热反应，常用于自热食品加热包。"
+  },
+  {
+    "id": 22,
+    "question": "硝酸与氢氧化钾反应会产生硝酸钾和水",
+    "answer": true,
+    "explanation": "HNO3 + KOH = KNO3 + H2O，属于酸碱中和反应。"
+  },
+  {
+    "id": 23,
+    "question": "氢氧化钙的水溶液呈碱性",
+    "answer": true,
+    "explanation": "氢氧化钙俗称熟石灰，微溶于水形成的澄清石灰水显碱性。"
+  },
+  {
+    "id": 24,
+    "question": "在同温同压下，二氧化碳的密度比空气大",
+    "answer": true,
+    "explanation": "CO2 相对分子质量为 44，大于空气平均相对分子质量 29。"
+  },
+  {
+    "id": 25,
+    "question": "氯化铁是一种无色的化合物",
+    "answer": false,
+    "explanation": "无水氯化铁呈黑棕色结晶，其水溶液因含 Fe3+ 而呈棕黄色。"
+  },
+  {
+    "id": 26,
+    "question": "硫酸铜溶液是绿色的",
+    "answer": false,
+    "explanation": "硫酸铜溶液因含 Cu2+ 呈蓝色；含 Fe2+ 的硫酸亚铁溶液才是浅绿色。"
+  },
+  {
+    "id": 27,
+    "question": "氢氧化铝溶于水会生成氢氧化钠",
+    "answer": false,
+    "explanation": "氢氧化铝难溶于水，且不含钠元素，不可能生成氢氧化钠。"
+  },
+  {
+    "id": 28,
+    "question": "铁丝在纯氧中剧烈燃烧、火星四射，生成四氧化三铁",
+    "answer": true,
+    "explanation": "3Fe + 2O2 ==点燃== Fe3O4，生成黑色固体四氧化三铁。"
+  },
+  {
+    "id": 29,
+    "question": "盐酸与氢氧化钙反应会产生氯化钙和水",
+    "answer": true,
+    "explanation": "2HCl + Ca(OH)2 = CaCl2 + 2H2O。"
+  },
+  {
+    "id": 30,
+    "question": "二氧化碳溶于水会部分与水反应形成碳酸",
+    "answer": true,
+    "explanation": "CO2 + H2O ⇌ H2CO3，碳酸显弱酸性并能使紫色石蕊试液变红。"
+  },
+  {
+    "id": 31,
+    "question": "硫酸铁溶液呈黄色",
+    "answer": true,
+    "explanation": "溶液中含有的三价铁离子 Fe3+ 呈现黄色或棕黄色。"
+  },
+  {
+    "id": 32,
+    "question": "氢氧化钠是一种强碱，俗称烧碱或火碱",
+    "answer": true,
+    "explanation": "NaOH 易溶于水放出大量热，属于强碱，具有强腐蚀性。"
+  }
+]
