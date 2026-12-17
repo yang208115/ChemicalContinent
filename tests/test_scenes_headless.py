@@ -172,8 +172,17 @@ def test_reaction_maze_both_winning_paths_and_trap(game_env) -> None:
 
     # Winning Path 2 (right exit: S -> O2 -> H2O -> O2 -> CuO -> BaCl2)
     manager.switch_scene(SCENE_REACTION_MAZE)
+    expected_substances = {
+        1: "S",
+        2: "SO2",
+        7: "H2SO3",
+        8: "H2SO4",
+        9: "CuSO4",
+        11: "BaSO4↓",
+    }
     for node_id in (1, 2, 7, 8, 9, 11):
         assert maze.step_to_node(node_id)
+        assert maze.current_substance == expected_substances[node_id]
     assert maze.finished and maze.overlay is not None and maze.overlay.success
 
     # Trap: S -> N2 (fails)
@@ -196,3 +205,29 @@ def test_balloons_2p_controls_and_timeout(game_env) -> None:
     b2.update(b2.ROUND_DURATION + 0.1)
     assert b2.finished
     assert b2.overlay is not None
+
+
+def test_prologue_layout_fits_inside_card_without_overlap(game_env) -> None:
+    manager, _, _, _ = game_env
+    manager.switch_scene(SCENE_PROLOGUE)
+    prologue = manager.scenes[SCENE_PROLOGUE]
+    assert prologue._text_bottom_y <= prologue._hint_y - 16
+    assert prologue._hint_y < prologue.card_rect.bottom
+    assert prologue.skip_button.rect.top >= prologue.card_rect.bottom
+
+
+def test_tinted_green_balloon_preserves_vibrant_green(game_env) -> None:
+    _, assets, _, _ = game_env
+    surf = assets.get_tinted_image("balloon.png", (88, 128), (16, 185, 129))
+    max_green = 0
+    green_dominant_pixels = 0
+    w, h = surf.get_size()
+    for x in range(w):
+        for y in range(h):
+            r, g, _b, a = surf.get_at((x, y))
+            if a > 128:
+                max_green = max(max_green, g)
+                if g > r + 60 and g > 140:
+                    green_dominant_pixels += 1
+    assert max_green > 150
+    assert green_dominant_pixels > 500

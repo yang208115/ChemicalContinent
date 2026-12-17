@@ -17,6 +17,7 @@ from chemical_continent.config import (
     SCREEN_WIDTH,
 )
 from chemical_continent.core.assets import AssetManager
+from chemical_continent.core.chemistry import wrap_text
 
 
 def draw_rounded_card(
@@ -327,8 +328,15 @@ class ResultOverlay:
         screen.blit(score_surf, score_surf.get_rect(center=(self.card_rect.centerx, y_cursor + 12)))
 
         sub_font = assets.get_font(17)
-        sub_surf = sub_font.render(self.subtitle, True, COLOR_TEXT_MUTED)
-        screen.blit(sub_surf, sub_surf.get_rect(center=(self.card_rect.centerx, y_cursor + 52)))
+        sub_lines = wrap_text(sub_font, self.subtitle, self.card_rect.width - 60)[:3]
+        sub_y = y_cursor + 48
+        max_sub_y = self.card_rect.bottom - 88
+        for line in sub_lines:
+            if sub_y > max_sub_y:
+                break
+            sub_surf = sub_font.render(line, True, COLOR_TEXT_MUTED)
+            screen.blit(sub_surf, sub_surf.get_rect(center=(self.card_rect.centerx, sub_y)))
+            sub_y += 24
 
         mouse_pos = pygame.mouse.get_pos()
         for _, button in self.buttons:

@@ -84,6 +84,21 @@ class _LaneState:
             self.balloons = []
 
 
+def _render_fitted_formula(
+    assets: AssetManager,
+    text: str,
+    max_width: int,
+    base_size: int,
+    color: tuple[int, int, int],
+) -> pygame.Surface:
+    size = base_size
+    surf = render_formula(assets, text, size, color, bold=True)
+    while surf.get_width() > max_width and size > 14:
+        size -= 2
+        surf = render_formula(assets, text, size, color, bold=True)
+    return surf
+
+
 def _spawn_wave(
     data: dict,
     lane_xs: list[int],
@@ -320,7 +335,7 @@ class BalloonsOnePlayerScene(Scene):
         # Question panel
         q_rect = pygame.Rect(50, 486, SCREEN_WIDTH - 100, 92)
         draw_rounded_card(screen, q_rect, (255, 255, 255, 242), COLOR_PRIMARY, radius=14, border_width=2)
-        prompt_surf = render_formula(self.assets, self.lane.question_prompt, 24, COLOR_TEXT_DARK, bold=True)
+        prompt_surf = _render_fitted_formula(self.assets, self.lane.question_prompt, q_rect.width - 36, 24, COLOR_TEXT_DARK)
         screen.blit(prompt_surf, prompt_surf.get_rect(center=(q_rect.centerx, q_rect.y + 34)))
         sub_hint = self.assets.get_font(14).render(
             "操作提示：鼠标直接点击气球，或按键盘数字键 [1] [2] [3] [4]",
@@ -517,7 +532,7 @@ class BalloonsTwoPlayerScene(Scene):
 
             q_rect = pygame.Rect(x_base, 486, 376, 94)
             draw_rounded_card(screen, q_rect, (255, 255, 255, 242), COLOR_PRIMARY, radius=12)
-            prompt_surf = render_formula(self.assets, lane.question_prompt, 18, COLOR_TEXT_DARK, bold=True)
+            prompt_surf = _render_fitted_formula(self.assets, lane.question_prompt, q_rect.width - 28, 18, COLOR_TEXT_DARK)
             screen.blit(prompt_surf, prompt_surf.get_rect(center=(q_rect.centerx, q_rect.y + 34)))
             keys_str = "按键: A / S / D / F" if side == 0 else "按键: J / K / L / ;"
             hint_surf = self.assets.get_font(13).render(keys_str, True, COLOR_TEXT_MUTED)

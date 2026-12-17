@@ -77,8 +77,12 @@ def render_formula(
     return out
 
 
+_NO_LINE_START = frozenset("。，、；：！？）》】”’….,;:!?)")
+_NO_LINE_END = frozenset("（(“‘[(")
+
+
 def wrap_text(font: pygame.font.Font, text: str, max_width: int) -> list[str]:
-    """按像素宽度对中英文文本执行自动换行，避免文字溢出卡片。"""
+    """按像素宽度对中英文文本执行自动换行，避免文字溢出卡片与避头标点孤立成行。"""
     lines: list[str] = []
     for paragraph in text.splitlines() or [""]:
         if not paragraph:
@@ -89,6 +93,15 @@ def wrap_text(font: pygame.font.Font, text: str, max_width: int) -> list[str]:
             candidate = current + ch
             if font.size(candidate)[0] <= max_width or not current:
                 current = candidate
+            elif ch in _NO_LINE_START and len(current) >= 2:
+                split_idx = len(current) - 1
+                while split_idx > 1 and (
+                    current[split_idx] in _NO_LINE_START
+                    or current[split_idx - 1] in _NO_LINE_END
+                ):
+                    split_idx -= 1
+                lines.append(current[:split_idx])
+                current = current[split_idx:] + ch
             else:
                 lines.append(current)
                 current = ch

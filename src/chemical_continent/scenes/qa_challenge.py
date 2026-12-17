@@ -172,7 +172,8 @@ class QAOnePlayerScene(Scene):
 
         if self.player.feedback_timer > 0.0:
             icon_name = "good.png" if self.player.last_correct else "error.png"
-            icon_img = self.assets.get_image(icon_name, size=(88, 88))
+            icon_size = (68, 90) if self.player.last_correct else (86, 86)
+            icon_img = self.assets.get_image(icon_name, size=icon_size)
             screen.blit(icon_img, icon_img.get_rect(center=(card_rect.centerx, card_rect.y + 116)))
 
             status_txt = "回答正确！" if self.player.last_correct else "判断有误！"
@@ -376,7 +377,9 @@ class QATwoPlayerScene(Scene):
                 done_s = q_font.render("已全部作答，等待对手完成…", True, COLOR_SUCCESS)
                 screen.blit(done_s, done_s.get_rect(center=card.center))
             elif p.feedback_timer > 0.0:
-                icon = self.assets.get_image("good.png" if p.last_correct else "error.png", size=(72, 72))
+                icon_name = "good.png" if p.last_correct else "error.png"
+                icon_size = (54, 72) if p.last_correct else (70, 70)
+                icon = self.assets.get_image(icon_name, size=icon_size)
                 screen.blit(icon, icon.get_rect(center=(card.centerx, card.y + 102)))
                 st = "答对 +1" if p.last_correct else "答错了"
                 col = COLOR_SUCCESS if p.last_correct else COLOR_DANGER

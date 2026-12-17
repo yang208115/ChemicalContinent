@@ -165,13 +165,15 @@ class MainMenuScene(Scene):
         )
         screen.blit(prog_surf, prog_surf.get_rect(center=prog_rect.center))
 
+        footer_pill = pygame.Rect(145, 540, 510, 32)
+        draw_rounded_card(screen, footer_pill, (15, 23, 42, 185), (148, 163, 184), radius=16, border_width=1, shadow=False)
         footer_font = self.assets.get_font(14)
         footer_surf = footer_font.render(
             "快捷键: [1] 单人闯关  [2] 双人对战  [M] 音乐开关  [ESC] 退出",
             True,
-            (15, 23, 42),
+            COLOR_TEXT_LIGHT,
         )
-        screen.blit(footer_surf, footer_surf.get_rect(center=(SCREEN_WIDTH // 2, 560)))
+        screen.blit(footer_surf, footer_surf.get_rect(center=footer_pill.center))
 
         mouse_pos = pygame.mouse.get_pos()
         self.btn_mute.text = "音乐: 关" if self.assets.is_muted else "音乐: 开"

@@ -3,6 +3,10 @@
 import json
 from pathlib import Path
 
+import pygame
+
+from chemical_continent.core import AssetManager, wrap_text
+
 DATA_DIR = Path(__file__).resolve().parents[1] / "assets" / "data"
 
 
@@ -46,3 +50,25 @@ def test_valence_questions_integrity() -> None:
         assert q["answer"] in pool
         assert len([x for x in pool if x != q["answer"]]) >= 3
         assert q["explanation"].strip()
+
+
+def test_wrap_text_never_orphans_cjk_punctuation() -> None:
+    pygame.font.init()
+    try:
+        font = AssetManager().get_font(20)
+        story = (
+            "在“化学大陆”，金属元素与其他元素之间的矛盾愈演愈烈，演变成了一场激烈的元素之战。\n"
+            "主角在做化学实验时意外睡着，醒来却发现自己身处陌生战场。\n"
+            "危急时刻，金属小兵向他发起袭击，一位身着“碳 (C)”战袍的战士挺身而出救下了他。\n"
+            "为了报答救命之恩，主角决定运用化学知识，帮助非金属与稀有气体元素平息这场元素争端……"
+        )
+        forbidden = set("。，、；：！？）》】”’….,;:!?)")
+        for max_w in (480, 560, 608, 610):
+            for para in story.splitlines():
+                lines = wrap_text(font, para, max_w)
+                assert lines
+                for line in lines:
+                    assert line
+                    assert line[0] not in forbidden, f"Orphan punctuation line: {line!r}"
+    finally:
+        pygame.font.quit()

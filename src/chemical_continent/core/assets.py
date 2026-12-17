@@ -96,17 +96,33 @@ class AssetManager:
         size: tuple[int, int] | None,
         tint: tuple[int, int, int],
     ) -> pygame.Surface:
-        """基于灰度/彩色贴图生成并缓存指定色调版本（用于彩色气球等）。"""
+        """保留白色高光并替换彩度主色调，生成缓存着色贴图（用于彩色气球等）。"""
         key = (name, size, tint)
         if key in self._tinted_images:
             return self._tinted_images[key]
 
-        base = self.get_image(name, size=size, alpha=True).copy()
-        tint_overlay = pygame.Surface(base.get_size(), pygame.SRCALPHA)
-        tint_overlay.fill((*tint, 255))
-        base.blit(tint_overlay, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-        self._tinted_images[key] = base
-        return base
+        base = self.get_image(name, size=size, alpha=True)
+        tr, tg, tb = tint
+        raw = pygame.image.tobytes(base, "RGBA")
+        out = bytearray(len(raw))
+        for i in range(0, len(raw), 4):
+            a = raw[i + 3]
+            if a == 0:
+                continue
+            r, g, b = raw[i], raw[i + 1], raw[i + 2]
+            hi = max(r, g, b)
+            lo = min(r, g, b)
+            sat = hi - lo
+            out[i] = min(255, lo + (sat * tr) // 255)
+            out[i + 1] = min(255, lo + (sat * tg) // 255)
+            out[i + 2] = min(255, lo + (sat * tb) // 255)
+            out[i + 3] = a
+
+        recolored = pygame.image.frombytes(bytes(out), base.get_size(), "RGBA")
+        if pygame.display.get_surface() is not None:
+            recolored = recolored.convert_alpha()
+        self._tinted_images[key] = recolored
+        return recolored
 
     def load_json(self, name: str) -> Any:
         """从 assets/data 读取并缓存 UTF-8 JSON 数据。"""

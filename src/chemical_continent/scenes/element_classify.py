@@ -66,9 +66,9 @@ _ELEMENTS_CATALOG: tuple[tuple[str, str, str], ...] = (
 )
 
 _CATEGORY_SPECS: tuple[tuple[str, str, pygame.Rect, tuple[int, int, int]], ...] = (
-    ("非金属元素", "如 H、C、O、S、Cl", pygame.Rect(34, 462, 232, 110), COLOR_TEAL),
-    ("金属元素", "如 Na、Fe、Cu、Hg（注意汞也是金属）", pygame.Rect(284, 462, 232, 110), COLOR_PRIMARY),
-    ("稀有气体元素", "如 He、Ne、Ar、Kr", pygame.Rect(534, 462, 232, 110), COLOR_WARNING),
+    ("非金属元素", "气 / 石 / 氵旁常见元素", pygame.Rect(34, 462, 232, 110), COLOR_TEAL),
+    ("金属元素", "多带钅字旁（含液态汞）", pygame.Rect(284, 462, 232, 110), COLOR_PRIMARY),
+    ("稀有气体元素", "0 族惰性气体元素", pygame.Rect(534, 462, 232, 110), COLOR_WARNING),
 )
 
 

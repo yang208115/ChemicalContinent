@@ -153,7 +153,7 @@ _MAZE_NODES: dict[int, MazeNode] = {
         edges=(
             MazeStepEdge(
                 target_node=8,
-                next_substance="O2",
+                next_substance="H2SO4",
                 equation="2H2SO3 + O2 = 2H2SO4",
                 explanation="亚硫酸在空气中容易被氧气氧化为强酸硫酸 H2SO4！",
             ),
@@ -407,12 +407,14 @@ class ReactionMazeScene(Scene):
             f_surf = render_formula(self.assets, node.reagent, 17, fg, bold=is_reachable)
             screen.blit(f_surf, f_surf.get_rect(center=rect.center))
 
-        # Player token with current substance badge
+        # Player token with dynamic substance pill badge
         px, py = int(self.anim_pos[0]), int(self.anim_pos[1])
-        pygame.draw.circle(screen, (255, 255, 255), (px, py), 16)
-        pygame.draw.circle(screen, COLOR_PRIMARY, (px, py), 13)
-        sub_surf = render_formula(self.assets, self.current_substance if self.current_node_id > 0 else "Go", 12, COLOR_TEXT_LIGHT, bold=True)
-        screen.blit(sub_surf, sub_surf.get_rect(center=(px, py)))
+        badge_text = self.current_substance if self.current_node_id > 0 else "Go"
+        sub_surf = render_formula(self.assets, badge_text, 13, COLOR_TEXT_LIGHT, bold=True)
+        pill_w = max(36, sub_surf.get_width() + 14)
+        pill_rect = pygame.Rect(px - pill_w // 2, py - 14, pill_w, 28)
+        draw_rounded_card(screen, pill_rect, COLOR_PRIMARY, (255, 255, 255), radius=14, border_width=2)
+        screen.blit(sub_surf, sub_surf.get_rect(center=pill_rect.center))
 
         # Bottom equation banner
         banner_rect = pygame.Rect(40, 546, SCREEN_WIDTH - 80, 42)

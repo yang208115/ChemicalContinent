@@ -306,9 +306,8 @@ class PeriodicTableScene(Scene):
                 q_surf = sym_font.render("?", True, (148, 163, 184))
                 screen.blit(q_surf, q_surf.get_rect(center=(slot.rect.centerx, slot.rect.y + 40)))
 
-        # Unplaced draggable tiles
-        tile_sym_font = self.assets.get_font(22, bold=True)
-        tile_sub_font = self.assets.get_font(12)
+        # Unplaced draggable tiles (symbol only so Chinese name isn't spoiled)
+        tile_sym_font = self.assets.get_font(26, bold=True)
         for tile in self.tiles:
             if tile.placed:
                 continue
@@ -316,9 +315,7 @@ class PeriodicTableScene(Scene):
             bg_col = (37, 99, 235) if tile.dragging else (59, 130, 246)
             draw_rounded_card(screen, r, bg_col, (30, 64, 175), radius=10, border_width=2)
             s_surf = tile_sym_font.render(tile.symbol, True, COLOR_TEXT_LIGHT)
-            screen.blit(s_surf, s_surf.get_rect(center=(r.centerx, r.y + 23)))
-            hint_surf = tile_sub_font.render(tile.name_zh, True, (219, 234, 254))
-            screen.blit(hint_surf, hint_surf.get_rect(center=(r.centerx, r.bottom - 13)))
+            screen.blit(s_surf, s_surf.get_rect(center=r.center))
 
         self.particles.render(screen)
         placed_count = sum(1 for t in self.tiles if t.placed)
