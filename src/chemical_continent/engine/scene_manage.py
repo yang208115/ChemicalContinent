@@ -109,6 +109,11 @@ class SceneManager:
         for event in events:
             if event.type == pygame.QUIT:
                 self.running = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F11:
+                try:
+                    pygame.display.toggle_fullscreen()
+                except pygame.error:
+                    pass
 
         if not self.running:
             return

@@ -13,6 +13,7 @@ from chemical_continent.config import (
     COLOR_TEXT_DARK,
     COLOR_TEXT_LIGHT,
     COLOR_TEXT_MUTED,
+    SCENE_COMMON_NAMES,
     SCENE_LEVEL_SELECT_1P,
     SCENE_MAIN_MENU,
     SCENE_REACTION_MAZE,
@@ -304,7 +305,7 @@ class ReactionMazeScene(Scene):
                 score_line=f"反应得分：{self.score} 分（产物 {self.current_substance}）",
                 success=True,
                 stars=stars,
-                next_scene=None,
+                next_scene=SCENE_COMMON_NAMES,
                 back_scene=SCENE_LEVEL_SELECT_1P,
                 menu_scene=SCENE_MAIN_MENU,
             )
@@ -329,6 +330,8 @@ class ReactionMazeScene(Scene):
                 action = self.overlay.handle_event(event)
                 if action == "retry":
                     return SCENE_REACTION_MAZE
+                if action == "next":
+                    return SCENE_COMMON_NAMES
                 if action == "back":
                     return SCENE_LEVEL_SELECT_1P
                 if action == "menu":

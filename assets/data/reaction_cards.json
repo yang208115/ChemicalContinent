@@ -1,0 +1,642 @@
+[
+  {
+    "id": 1,
+    "mode": "attack",
+    "enemy": {"formula": "CuSO4", "name": "硫酸铜溶液", "tag": "盐溶液"},
+    "prompt": "进攻回合！选出能与「硫酸铜溶液」发生置换反应的试剂：",
+    "cards": [
+      {
+        "formula": "Fe",
+        "name": "铁",
+        "tag": "活泼金属",
+        "correct": true,
+        "equation": "Fe + CuSO4 = FeSO4 + Cu",
+        "reason": "铁的活动性强于铜，能将硫酸铜中的铜置换出来（湿法炼铜）。"
+      },
+      {
+        "formula": "Ag",
+        "name": "银",
+        "tag": "不活泼金属",
+        "correct": false,
+        "equation": "",
+        "reason": "银排在铜之后，无法从硫酸铜溶液中置换出铜。"
+      },
+      {
+        "formula": "Au",
+        "name": "金",
+        "tag": "贵金属",
+        "correct": false,
+        "equation": "",
+        "reason": "金化学性质极稳定，不与硫酸铜溶液发生反应。"
+      },
+      {
+        "formula": "Ar",
+        "name": "氩气",
+        "tag": "稀有气体",
+        "correct": false,
+        "equation": "",
+        "reason": "稀有气体最外层已达稳定结构，不参与常规置换反应。"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "mode": "attack",
+    "enemy": {"formula": "HCl(稀)", "name": "稀盐酸", "tag": "强酸"},
+    "prompt": "进攻回合！选出能与「稀盐酸」反应放出氢气的金属：",
+    "cards": [
+      {
+        "formula": "Zn",
+        "name": "锌",
+        "tag": "活泼金属",
+        "correct": true,
+        "equation": "Zn + 2HCl = ZnCl2 + H2↑",
+        "reason": "锌排在氢 (H) 之前，反应速率适中，实验室常用锌粒制氢气。"
+      },
+      {
+        "formula": "Cu",
+        "name": "铜",
+        "tag": "H 后金属",
+        "correct": false,
+        "equation": "",
+        "reason": "铜排在氢 (H) 之后，不能与稀盐酸发生置换反应。"
+      },
+      {
+        "formula": "Ag",
+        "name": "银",
+        "tag": "H 后金属",
+        "correct": false,
+        "equation": "",
+        "reason": "银排在氢 (H) 之后，放入稀盐酸中无气泡产生。"
+      },
+      {
+        "formula": "NaCl",
+        "name": "氯化钠",
+        "tag": "盐",
+        "correct": false,
+        "equation": "",
+        "reason": "两者均含氯离子，不满足复分解反应生成气体、沉淀或水的条件。"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "mode": "attack",
+    "enemy": {"formula": "NaOH", "name": "氢氧化钠溶液", "tag": "强碱"},
+    "prompt": "进攻回合！选出能与「氢氧化钠」发生中和反应的物质：",
+    "cards": [
+      {
+        "formula": "H2SO4",
+        "name": "稀硫酸",
+        "tag": "强酸",
+        "correct": true,
+        "equation": "H2SO4 + 2NaOH = Na2SO4 + 2H2O",
+        "reason": "酸与碱发生中和反应生成硫酸钠和水并放出热量。"
+      },
+      {
+        "formula": "KOH",
+        "name": "氢氧化钾",
+        "tag": "强碱",
+        "correct": false,
+        "equation": "",
+        "reason": "氢氧化钾也是碱，碱与碱之间通常不发生化学反应。"
+      },
+      {
+        "formula": "NaCl",
+        "name": "氯化钠",
+        "tag": "中性盐",
+        "correct": false,
+        "equation": "",
+        "reason": "无沉淀、气体或水生成，复分解反应不能进行。"
+      },
+      {
+        "formula": "He",
+        "name": "氦气",
+        "tag": "稀有气体",
+        "correct": false,
+        "equation": "",
+        "reason": "氦气性质极稳定，不与碱溶液反应。"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "mode": "attack",
+    "enemy": {"formula": "AgNO3", "name": "硝酸银溶液", "tag": "可溶性银盐"},
+    "prompt": "进攻回合！选出能与「硝酸银」反应生成白色沉淀的试剂：",
+    "cards": [
+      {
+        "formula": "NaCl",
+        "name": "氯化钠溶液",
+        "tag": "氯化物",
+        "correct": true,
+        "equation": "AgNO3 + NaCl = AgCl↓ + NaNO3",
+        "reason": "银离子与氯离子结合生成不溶于水也不溶于稀硝酸的白色 AgCl 沉淀。"
+      },
+      {
+        "formula": "KNO3",
+        "name": "硝酸钾",
+        "tag": "硝酸盐",
+        "correct": false,
+        "equation": "",
+        "reason": "均含硝酸根且不形成沉淀或气体，无法发生反应。"
+      },
+      {
+        "formula": "Au",
+        "name": "金",
+        "tag": "贵金属",
+        "correct": false,
+        "equation": "",
+        "reason": "金在金属活动性顺序表中排在银之后，不能置换银。"
+      },
+      {
+        "formula": "O2",
+        "name": "氧气",
+        "tag": "气体单质",
+        "correct": false,
+        "equation": "",
+        "reason": "硝酸银溶液中各元素已处于稳定价态，常温不与氧气反应。"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "mode": "attack",
+    "enemy": {"formula": "BaCl2", "name": "氯化钡溶液", "tag": "钡盐"},
+    "prompt": "进攻回合！选出能与「氯化钡」反应生成硫酸钡沉淀的卡牌：",
+    "cards": [
+      {
+        "formula": "Na2SO4",
+        "name": "硫酸钠溶液",
+        "tag": "硫酸盐",
+        "correct": true,
+        "equation": "BaCl2 + Na2SO4 = BaSO4↓ + 2NaCl",
+        "reason": "钡离子与硫酸根离子结合生成不溶于酸的白色 BaSO4 沉淀。"
+      },
+      {
+        "formula": "NaNO3",
+        "name": "硝酸钠",
+        "tag": "可溶性盐",
+        "correct": false,
+        "equation": "",
+        "reason": "硝酸钡与氯化钠均可溶于水，无沉淀生成，不能复分解。"
+      },
+      {
+        "formula": "KCl",
+        "name": "氯化钾",
+        "tag": "氯化物",
+        "correct": false,
+        "equation": "",
+        "reason": "阴离子均为 Cl-，交换成分后还是原来的盐。"
+      },
+      {
+        "formula": "Cu",
+        "name": "铜",
+        "tag": "金属单质",
+        "correct": false,
+        "equation": "",
+        "reason": "铜的活动性远弱于钡，不能置换溶液中的钡离子。"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "mode": "attack",
+    "enemy": {"formula": "Ca(OH)2", "name": "澄清石灰水", "tag": "碱溶液"},
+    "prompt": "进攻回合！选出能让「澄清石灰水」变浑浊的气体卡牌：",
+    "cards": [
+      {
+        "formula": "CO2",
+        "name": "二氧化碳",
+        "tag": "酸性氧化物",
+        "correct": true,
+        "equation": "CO2 + Ca(OH)2 = CaCO3↓ + H2O",
+        "reason": "CO2 与石灰水反应生成难溶于水的白色碳酸钙沉淀。"
+      },
+      {
+        "formula": "N2",
+        "name": "氮气",
+        "tag": "惰性气体分子",
+        "correct": false,
+        "equation": "",
+        "reason": "氮气难溶于水且在常温下不与碱反应。"
+      },
+      {
+        "formula": "O2",
+        "name": "氧气",
+        "tag": "非金属单质",
+        "correct": false,
+        "equation": "",
+        "reason": "氧气不能与氢氧化钙发生反应，也不会使石灰水变浑浊。"
+      },
+      {
+        "formula": "Ne",
+        "name": "氖气",
+        "tag": "稀有气体",
+        "correct": false,
+        "equation": "",
+        "reason": "稀有气体性质极为稳定，不与碱液反应。"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "mode": "attack",
+    "enemy": {"formula": "Fe2O3", "name": "铁锈(氧化铁)", "tag": "金属氧化物"},
+    "prompt": "进攻回合！选出能溶解清除红棕色「铁锈」的试剂：",
+    "cards": [
+      {
+        "formula": "HCl(稀)",
+        "name": "稀盐酸",
+        "tag": "酸",
+        "correct": true,
+        "equation": "Fe2O3 + 6HCl = 2FeCl3 + 3H2O",
+        "reason": "金属氧化物与酸反应生成可溶性黄色 FeCl3 溶液和水，达到除锈效果。"
+      },
+      {
+        "formula": "H2O",
+        "name": "水",
+        "tag": "中性溶剂",
+        "correct": false,
+        "equation": "",
+        "reason": "氧化铁难溶于水也不与水反应，水无法除锈反而易加速生锈。"
+      },
+      {
+        "formula": "NaOH",
+        "name": "氢氧化钠",
+        "tag": "碱",
+        "correct": false,
+        "equation": "",
+        "reason": "氧化铁属于碱性氧化物，一般不与强碱溶液发生反应。"
+      },
+      {
+        "formula": "NaCl",
+        "name": "食盐水",
+        "tag": "中性盐溶液",
+        "correct": false,
+        "equation": "",
+        "reason": "中性氯化钠溶液既不溶解氧化铁，还会加速铁在空气中的电化学锈蚀。"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "mode": "attack",
+    "enemy": {"formula": "CaCO3", "name": "碳酸钙(大理石)", "tag": "碳酸盐"},
+    "prompt": "进攻回合！选出能与「碳酸钙」反应生成大量二氧化碳气泡的卡牌：",
+    "cards": [
+      {
+        "formula": "HCl(稀)",
+        "name": "稀盐酸",
+        "tag": "酸",
+        "correct": true,
+        "equation": "CaCO3 + 2HCl = CaCl2 + H2O + CO2↑",
+        "reason": "酸与碳酸盐反应生成二氧化碳气体，是实验室制取 CO2 的经典原理。"
+      },
+      {
+        "formula": "H2O",
+        "name": "纯净水",
+        "tag": "氧化物",
+        "correct": false,
+        "equation": "",
+        "reason": "碳酸钙难溶于水，加入纯水无反应发生。"
+      },
+      {
+        "formula": "NaOH",
+        "name": "氢氧化钠",
+        "tag": "强碱",
+        "correct": false,
+        "equation": "",
+        "reason": "碳酸钙难溶且无沉淀/气体生成，与氢氧化钠不反应。"
+      },
+      {
+        "formula": "Na2SO4",
+        "name": "硫酸钠",
+        "tag": "中性盐",
+        "correct": false,
+        "equation": "",
+        "reason": "碳酸钙难溶于水，不能与硫酸钠溶液发生复分解。"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "mode": "defense",
+    "enemy": {"formula": "HCl(稀)", "name": "稀盐酸", "tag": "强酸突袭"},
+    "prompt": "防守回合！选出一张「不与稀盐酸反应」的护盾牌来挡住攻击：",
+    "cards": [
+      {
+        "formula": "Cu",
+        "name": "铜盾牌",
+        "tag": "H 后金属",
+        "correct": true,
+        "equation": "Cu + HCl(稀) → 不反应（格挡成功！）",
+        "reason": "在金属活动性顺序表中铜排在氢 (H) 后面，稀盐酸腐蚀不了铜！"
+      },
+      {
+        "formula": "Fe",
+        "name": "铁块",
+        "tag": "H 前金属",
+        "correct": false,
+        "equation": "Fe + 2HCl = FeCl2 + H2↑",
+        "reason": "铁比氢活泼，会被稀盐酸溶解并冒出氢气，护盾破碎！"
+      },
+      {
+        "formula": "Mg",
+        "name": "镁条",
+        "tag": "极活泼金属",
+        "correct": false,
+        "equation": "Mg + 2HCl = MgCl2 + H2↑",
+        "reason": "镁与稀盐酸剧烈反应放热并产生大量氢气，无法阻挡！"
+      },
+      {
+        "formula": "CaCO3",
+        "name": "石灰石",
+        "tag": "碳酸盐",
+        "correct": false,
+        "equation": "CaCO3 + 2HCl = CaCl2 + H2O + CO2↑",
+        "reason": "碳酸盐会迅速与稀盐酸反应产生二氧化碳气泡而被消耗！"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "mode": "defense",
+    "enemy": {"formula": "H2SO4(稀)", "name": "稀硫酸", "tag": "酸雨冲击"},
+    "prompt": "防守回合！选出一张「不会被稀硫酸溶解」的免疫盾牌：",
+    "cards": [
+      {
+        "formula": "Ar",
+        "name": "氩气护罩",
+        "tag": "稀有气体",
+        "correct": true,
+        "equation": "Ar + H2SO4(稀) → 不反应（免疫格挡！）",
+        "reason": "氩气属于稀有气体，化学性质极不活泼，对稀硫酸完全免疫！"
+      },
+      {
+        "formula": "Zn",
+        "name": "锌片",
+        "tag": "H 前金属",
+        "correct": false,
+        "equation": "Zn + H2SO4 = ZnSO4 + H2↑",
+        "reason": "锌能置换稀硫酸中的氢，很快会被腐蚀溶解！"
+      },
+      {
+        "formula": "CuO",
+        "name": "氧化铜",
+        "tag": "金属氧化物",
+        "correct": false,
+        "equation": "CuO + H2SO4 = CuSO4 + H2O",
+        "reason": "氧化铜会与稀硫酸反应变成蓝色硫酸铜溶液，无法防守！"
+      },
+      {
+        "formula": "NaOH",
+        "name": "氢氧化钠",
+        "tag": "强碱",
+        "correct": false,
+        "equation": "2NaOH + H2SO4 = Na2SO4 + 2H2O",
+        "reason": "强碱会立即与稀硫酸发生剧烈中和反应而被消耗！"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "mode": "defense",
+    "enemy": {"formula": "CuSO4", "name": "硫酸铜溶液", "tag": "蓝色溶液"},
+    "prompt": "防守回合！选出可以安全盛放或接触「硫酸铜溶液」而不反应的金属：",
+    "cards": [
+      {
+        "formula": "Ag",
+        "name": "银盾牌",
+        "tag": "弱于铜",
+        "correct": true,
+        "equation": "Ag + CuSO4 → 不反应（格挡成功！）",
+        "reason": "银的活动性弱于铜，不能置换硫酸铜中的铜离子！"
+      },
+      {
+        "formula": "Fe",
+        "name": "铁桶",
+        "tag": "强于铜",
+        "correct": false,
+        "equation": "Fe + CuSO4 = FeSO4 + Cu",
+        "reason": "绝对不能用铁桶配制波尔多液！铁会置换出铜并损毁容器。"
+      },
+      {
+        "formula": "Zn",
+        "name": "锌板",
+        "tag": "强于铜",
+        "correct": false,
+        "equation": "Zn + CuSO4 = ZnSO4 + Cu",
+        "reason": "锌排在铜前，会立即发生置换反应！"
+      },
+      {
+        "formula": "NaOH",
+        "name": "烧碱",
+        "tag": "强碱",
+        "correct": false,
+        "equation": "2NaOH + CuSO4 = Cu(OH)2↓ + Na2SO4",
+        "reason": "氢氧化钠会与硫酸铜反应生成蓝色氢氧化铜沉淀！"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "mode": "defense",
+    "enemy": {"formula": "NaOH", "name": "氢氧化钠溶液", "tag": "强碱泼溅"},
+    "prompt": "防守回合！选出一张「不与氢氧化钠溶液反应」的中性护盾：",
+    "cards": [
+      {
+        "formula": "NaCl",
+        "name": "氯化钠盾",
+        "tag": "中性盐",
+        "correct": true,
+        "equation": "NaCl + NaOH → 不反应（格挡成功！）",
+        "reason": "两者既不产生沉淀气体也不生成水，互不反应可平安挡下！"
+      },
+      {
+        "formula": "HCl",
+        "name": "稀盐酸",
+        "tag": "强酸",
+        "correct": false,
+        "equation": "HCl + NaOH = NaCl + H2O",
+        "reason": "酸与强碱直接发生中和反应，盾牌被消耗！"
+      },
+      {
+        "formula": "CO2",
+        "name": "二氧化碳",
+        "tag": "酸性氧化物",
+        "correct": false,
+        "equation": "CO2 + 2NaOH = Na2CO3 + H2O",
+        "reason": "二氧化碳会被氢氧化钠溶液直接吸收生成碳酸钠（故 NaOH 需密封）！"
+      },
+      {
+        "formula": "CuSO4",
+        "name": "硫酸铜",
+        "tag": "铜盐",
+        "correct": false,
+        "equation": "CuSO4 + 2NaOH = Cu(OH)2↓ + Na2SO4",
+        "reason": "硫酸铜会与氢氧化钠生成蓝色沉淀，未能免疫！"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "mode": "defense",
+    "enemy": {"formula": "O2", "name": "高压纯氧", "tag": "助燃强氧化"},
+    "prompt": "防守回合！选出一张「即使在纯氧中也不会燃烧氧化」的保护气：",
+    "cards": [
+      {
+        "formula": "He",
+        "name": "氦气盾",
+        "tag": "稀有气体",
+        "correct": true,
+        "equation": "He + O2 → 不反应（绝对防御！）",
+        "reason": "氦气为稀有气体保护气，稳定结构使其既不可燃也不易被氧化！"
+      },
+      {
+        "formula": "C",
+        "name": "木炭",
+        "tag": "可燃固体",
+        "correct": false,
+        "equation": "C + O2 ==点燃== CO2",
+        "reason": "木炭在氧气中会发出白光剧烈燃烧！"
+      },
+      {
+        "formula": "S",
+        "name": "硫粉",
+        "tag": "可燃固体",
+        "correct": false,
+        "equation": "S + O2 ==点燃== SO2",
+        "reason": "硫在氧气中燃烧发出明亮蓝紫色火焰，产生刺激性二氧化硫！"
+      },
+      {
+        "formula": "Mg",
+        "name": "镁条",
+        "tag": "活泼金属",
+        "correct": false,
+        "equation": "2Mg + O2 ==点燃== 2MgO",
+        "reason": "镁条极易在氧气中剧烈燃烧并释放耀眼白光！"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "mode": "defense",
+    "enemy": {"formula": "Ca(OH)2", "name": "澄清石灰水", "tag": "碱液"},
+    "prompt": "防守回合！选出一种「不会使澄清石灰水发生反应」的气体：",
+    "cards": [
+      {
+        "formula": "N2",
+        "name": "氮气盾",
+        "tag": "保护气",
+        "correct": true,
+        "equation": "N2 + Ca(OH)2 → 不反应（格挡成功！）",
+        "reason": "氮气常温化学性质稳定，既不溶于碱液也不反应，常用作食品保护气！"
+      },
+      {
+        "formula": "CO2",
+        "name": "二氧化碳",
+        "tag": "酸性氧化物",
+        "correct": false,
+        "equation": "CO2 + Ca(OH)2 = CaCO3↓ + H2O",
+        "reason": "二氧化碳会与氢氧化钙反应产生白色浑浊沉淀！"
+      },
+      {
+        "formula": "SO2",
+        "name": "二氧化硫",
+        "tag": "酸性氧化物",
+        "correct": false,
+        "equation": "SO2 + Ca(OH)2 = CaSO3↓ + H2O",
+        "reason": "二氧化硫作为酸性氧化物同样会与碱液发生反应！"
+      },
+      {
+        "formula": "Na2CO3",
+        "name": "碳酸钠",
+        "tag": "碳酸盐",
+        "correct": false,
+        "equation": "Na2CO3 + Ca(OH)2 = CaCO3↓ + 2NaOH",
+        "reason": "碳酸钠会与石灰水生成白色 CaCO3 沉淀（工业早期制烧碱原理）！"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "mode": "defense",
+    "enemy": {"formula": "AgNO3", "name": "硝酸银溶液", "tag": "银盐攻击"},
+    "prompt": "防守回合！选出「排在银之后、不能置换硝酸银」的金属护盾：",
+    "cards": [
+      {
+        "formula": "Au",
+        "name": "黄金盾",
+        "tag": "真金不怕火炼",
+        "correct": true,
+        "equation": "Au + AgNO3 → 不反应（格挡成功！）",
+        "reason": "金 (Au) 是常见金属中最不活泼的，排在银之后，完全不与硝酸银反应！"
+      },
+      {
+        "formula": "Cu",
+        "name": "铜丝",
+        "tag": "排在银前",
+        "correct": false,
+        "equation": "Cu + 2AgNO3 = Cu(NO3)2 + 2Ag",
+        "reason": "铜比银活泼，会置换出银白色银丝并使溶液变蓝！"
+      },
+      {
+        "formula": "Fe",
+        "name": "铁钉",
+        "tag": "排在银前",
+        "correct": false,
+        "equation": "Fe + 2AgNO3 = Fe(NO3)2 + 2Ag",
+        "reason": "铁活动性远强于银，会立即把银置换出来！"
+      },
+      {
+        "formula": "NaCl",
+        "name": "氯化钠",
+        "tag": "氯化物",
+        "correct": false,
+        "equation": "NaCl + AgNO3 = AgCl↓ + NaNO3",
+        "reason": "氯化钠虽非金属，但其中 Cl- 会与 Ag+ 立刻生成白色沉淀！"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "mode": "defense",
+    "enemy": {"formula": "FeSO4", "name": "硫酸亚铁溶液", "tag": "浅绿色盐液"},
+    "prompt": "防守回合！选出一张「在金属活动性顺序中弱于铁、无法置换铁」的牌：",
+    "cards": [
+      {
+        "formula": "Cu",
+        "name": "铜盾牌",
+        "tag": "活动性 Cu < Fe",
+        "correct": true,
+        "equation": "Cu + FeSO4 → 不反应（格挡成功！）",
+        "reason": "铜排在铁后面，无法把硫酸亚铁中的亚铁离子置换出来！"
+      },
+      {
+        "formula": "Zn",
+        "name": "锌粒",
+        "tag": "活动性 Zn > Fe",
+        "correct": false,
+        "equation": "Zn + FeSO4 = ZnSO4 + Fe",
+        "reason": "锌在顺序表中排在铁前面，能把铁从硫酸亚铁溶液中置换出来！"
+      },
+      {
+        "formula": "Mg",
+        "name": "镁条",
+        "tag": "活动性 Mg > Fe",
+        "correct": false,
+        "equation": "Mg + FeSO4 = MgSO4 + Fe",
+        "reason": "镁活动性远强于铁，会优先发生置换反应！"
+      },
+      {
+        "formula": "Al",
+        "name": "铝片",
+        "tag": "活动性 Al > Fe",
+        "correct": false,
+        "equation": "2Al + 3FeSO4 = Al2(SO4)3 + 3Fe",
+        "reason": "铝排在锌和铁之前，能够置换出硫酸亚铁中的铁！"
+      }
+    ]
+  }
+]

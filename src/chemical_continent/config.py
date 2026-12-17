@@ -27,10 +27,15 @@ SCENE_BALLOONS_1P = "Balloons1P"
 SCENE_ACID_BASE_SALT = "AcidBaseSalt"
 SCENE_QA_1P = "QA1P"
 SCENE_REACTION_MAZE = "ReactionMaze"
+SCENE_COMMON_NAMES = "CommonNames"
+SCENE_BALANCE_1P = "Balance1P"
+SCENE_ELEMENT_BATTLE_1P = "ElementBattle1P"
 
 # Two-player level scenes
 SCENE_BALLOONS_2P = "Balloons2P"
 SCENE_QA_2P = "QA2P"
+SCENE_BALANCE_2P = "Balance2P"
+SCENE_ELEMENT_BATTLE_2P = "ElementBattle2P"
 
 SCENE_QUIT = "__quit__"
 
@@ -116,6 +121,30 @@ SINGLE_PLAYER_LEVELS: tuple[LevelMeta, ...] = (
         title="化学向前冲",
         subtitle="沿能发生反应的物质路线走出反应迷宫",
         accent_color=(225, 29, 72),
+        next_scene=SCENE_COMMON_NAMES,
+    ),
+    LevelMeta(
+        scene_name=SCENE_COMMON_NAMES,
+        number=7,
+        title="俗名连连看",
+        subtitle="配对常见物质俗名与化学式，附用途详解",
+        accent_color=(8, 145, 178),
+        next_scene=SCENE_BALANCE_1P,
+    ),
+    LevelMeta(
+        scene_name=SCENE_BALANCE_1P,
+        number=8,
+        title="天平配平工坊",
+        subtitle="观察天平与原子守恒，调出最简配平系数",
+        accent_color=(234, 88, 12),
+        next_scene=SCENE_ELEMENT_BATTLE_1P,
+    ),
+    LevelMeta(
+        scene_name=SCENE_ELEMENT_BATTLE_1P,
+        number=9,
+        title="元素之战 · 卡牌",
+        subtitle="攻防轮转反应卡牌对决，掌握反应规律",
+        accent_color=(79, 70, 229),
         next_scene=None,
     ),
 )
@@ -135,6 +164,22 @@ TWO_PLAYER_LEVELS: tuple[LevelMeta, ...] = (
         title="化学大挑战 · 双人战",
         subtitle="P1: A(对)/D(错)  |  P2: 左(对)/右(错)  或点击",
         accent_color=(37, 99, 235),
+        next_scene=SCENE_BALANCE_2P,
+    ),
+    LevelMeta(
+        scene_name=SCENE_BALANCE_2P,
+        number=3,
+        title="天平配平 · 双人竞速",
+        subtitle="P1: A/D切槽 W/S调数  |  P2: ←/→ ↑/↓ 或点击",
+        accent_color=(234, 88, 12),
+        next_scene=SCENE_ELEMENT_BATTLE_2P,
+    ),
+    LevelMeta(
+        scene_name=SCENE_ELEMENT_BATTLE_2P,
+        number=4,
+        title="元素之战 · 课堂PK",
+        subtitle="红蓝两队轮流攻防出牌，附方程式讲解",
+        accent_color=(79, 70, 229),
         next_scene=None,
     ),
 )

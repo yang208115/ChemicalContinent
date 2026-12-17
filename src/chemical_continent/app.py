@@ -8,8 +8,13 @@ from chemical_continent.config import (
     FPS,
     GAME_TITLE,
     SCENE_ACID_BASE_SALT,
+    SCENE_BALANCE_1P,
+    SCENE_BALANCE_2P,
     SCENE_BALLOONS_1P,
     SCENE_BALLOONS_2P,
+    SCENE_COMMON_NAMES,
+    SCENE_ELEMENT_BATTLE_1P,
+    SCENE_ELEMENT_BATTLE_2P,
     SCENE_ELEMENT_CLASSIFY,
     SCENE_LEVEL_SELECT_1P,
     SCENE_LEVEL_SELECT_2P,
@@ -33,8 +38,13 @@ from chemical_continent.engine import (
 )
 from chemical_continent.scenes import (
     AcidBaseSaltScene,
+    BalanceEquationOnePlayerScene,
+    BalanceEquationTwoPlayerScene,
     BalloonsOnePlayerScene,
     BalloonsTwoPlayerScene,
+    CommonNamesScene,
+    ElementBattleOnePlayerScene,
+    ElementBattleTwoPlayerScene,
     ElementClassifyScene,
     LevelSelectScene,
     MainMenuScene,
@@ -66,9 +76,14 @@ def build_manager(
     manager.add_scene(SCENE_ACID_BASE_SALT, AcidBaseSaltScene(assets, state))
     manager.add_scene(SCENE_QA_1P, QAOnePlayerScene(assets, state))
     manager.add_scene(SCENE_REACTION_MAZE, ReactionMazeScene(assets, state))
+    manager.add_scene(SCENE_COMMON_NAMES, CommonNamesScene(assets, state))
+    manager.add_scene(SCENE_BALANCE_1P, BalanceEquationOnePlayerScene(assets, state))
+    manager.add_scene(SCENE_ELEMENT_BATTLE_1P, ElementBattleOnePlayerScene(assets, state))
 
     manager.add_scene(SCENE_BALLOONS_2P, BalloonsTwoPlayerScene(assets, state))
     manager.add_scene(SCENE_QA_2P, QATwoPlayerScene(assets, state))
+    manager.add_scene(SCENE_BALANCE_2P, BalanceEquationTwoPlayerScene(assets, state))
+    manager.add_scene(SCENE_ELEMENT_BATTLE_2P, ElementBattleTwoPlayerScene(assets, state))
 
     manager.register_default_transition(lambda: FadeTransition(0.36))
     manager.register_transition(

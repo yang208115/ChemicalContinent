@@ -11,6 +11,7 @@ from chemical_continent.config import (
     COLOR_SUCCESS,
     COLOR_TEXT_DARK,
     COLOR_TEXT_MUTED,
+    SCENE_BALANCE_2P,
     SCENE_LEVEL_SELECT_1P,
     SCENE_LEVEL_SELECT_2P,
     SCENE_MAIN_MENU,
@@ -294,7 +295,7 @@ class QATwoPlayerScene(Scene):
             score_line=f"玩家 1 答对 {p1} 题   VS   玩家 2 答对 {p2} 题",
             success=True,
             stars=0,
-            next_scene=None,
+            next_scene=SCENE_BALANCE_2P,
             back_scene=SCENE_LEVEL_SELECT_2P,
             menu_scene=SCENE_MAIN_MENU,
         )
@@ -308,6 +309,8 @@ class QATwoPlayerScene(Scene):
                 action = self.overlay.handle_event(event)
                 if action == "retry":
                     return SCENE_QA_2P
+                if action == "next":
+                    return SCENE_BALANCE_2P
                 if action == "back":
                     return SCENE_LEVEL_SELECT_2P
                 if action == "menu":

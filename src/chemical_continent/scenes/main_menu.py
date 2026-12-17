@@ -21,6 +21,7 @@ from chemical_continent.config import (
     SCREEN_HEIGHT,
     SCREEN_WIDTH,
     SINGLE_PLAYER_LEVELS,
+    TWO_PLAYER_LEVELS,
 )
 from chemical_continent.core import AssetManager, GameState, render_formula
 from chemical_continent.engine import Scene
@@ -49,13 +50,13 @@ class MainMenuScene(Scene):
 
         self.btn_1p = UIButton(
             pygame.Rect(150, 320, 236, 62),
-            "单人闯关 (6 关)",
+            f"单人闯关 ({len(SINGLE_PLAYER_LEVELS)} 关)",
             bg_color=COLOR_PRIMARY,
             font_size=22,
         )
         self.btn_2p = UIButton(
             pygame.Rect(414, 320, 236, 62),
-            "双人对战 (2 关)",
+            f"双人对战 ({len(TWO_PLAYER_LEVELS)} 关)",
             bg_color=COLOR_TEAL,
             font_size=22,
         )

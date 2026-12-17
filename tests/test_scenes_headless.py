@@ -11,8 +11,13 @@ import pytest
 from chemical_continent.app import build_manager
 from chemical_continent.config import (
     SCENE_ACID_BASE_SALT,
+    SCENE_BALANCE_1P,
+    SCENE_BALANCE_2P,
     SCENE_BALLOONS_1P,
     SCENE_BALLOONS_2P,
+    SCENE_COMMON_NAMES,
+    SCENE_ELEMENT_BATTLE_1P,
+    SCENE_ELEMENT_BATTLE_2P,
     SCENE_ELEMENT_CLASSIFY,
     SCENE_LEVEL_SELECT_1P,
     SCENE_LEVEL_SELECT_2P,
@@ -50,8 +55,13 @@ def test_all_scenes_enter_update_render_and_exit_cleanly(game_env) -> None:
         SCENE_ACID_BASE_SALT,
         SCENE_QA_1P,
         SCENE_REACTION_MAZE,
+        SCENE_COMMON_NAMES,
+        SCENE_BALANCE_1P,
+        SCENE_ELEMENT_BATTLE_1P,
         SCENE_BALLOONS_2P,
         SCENE_QA_2P,
+        SCENE_BALANCE_2P,
+        SCENE_ELEMENT_BATTLE_2P,
     ]
     for name in all_scenes:
         manager.switch_scene(name)
