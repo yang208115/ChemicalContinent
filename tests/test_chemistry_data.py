@@ -1,10 +1,12 @@
 """Data integrity and scientific accuracy tests for chemistry JSON banks."""
 
 import json
+import sys
 from pathlib import Path
 
 import pygame
 
+from chemical_continent.config import resolve_assets_dir
 from chemical_continent.core import AssetManager, wrap_text
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "assets" / "data"
@@ -72,3 +74,14 @@ def test_wrap_text_never_orphans_cjk_punctuation() -> None:
                     assert line[0] not in forbidden, f"Orphan punctuation line: {line!r}"
     finally:
         pygame.font.quit()
+
+
+def test_resolve_assets_dir_handles_pyinstaller_meipass(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("PYINSTALLER_TEST_UNUSED", raising=False)
+    monkeypatch.delattr(sys, "_MEIPASS", raising=False)
+    assert resolve_assets_dir() == DATA_DIR.parent
+
+    bundled_assets = tmp_path / "assets"
+    bundled_assets.mkdir()
+    monkeypatch.setattr(sys, "_MEIPASS", str(tmp_path), raising=False)
+    assert resolve_assets_dir() == bundled_assets

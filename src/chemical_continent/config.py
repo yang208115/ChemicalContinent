@@ -1,5 +1,6 @@
 """Project configuration, constants, color palette, and level metadata."""
 
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -8,8 +9,19 @@ SCREEN_HEIGHT = 600
 FPS = 60
 GAME_TITLE = "化学大陆 · Chemical Continent"
 
+
+def resolve_assets_dir() -> Path:
+    """Resolve assets directory for both source checkouts and PyInstaller frozen bundles."""
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass is not None:
+        bundled = Path(meipass) / "assets"
+        if bundled.is_dir():
+            return bundled
+    return Path(__file__).resolve().parents[2] / "assets"
+
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ASSETS_DIR = PROJECT_ROOT / "assets"
+ASSETS_DIR = resolve_assets_dir()
 IMAGES_DIR = ASSETS_DIR / "images"
 AUDIO_DIR = ASSETS_DIR / "audio"
 DATA_DIR = ASSETS_DIR / "data"

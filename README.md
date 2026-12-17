@@ -39,10 +39,25 @@ uv run chemical-continent
 
 ```bash
 # 运行代码检查
-uv run ruff check src tests
+uv run ruff check src tests scripts
 
 # 无头运行单元测试与全场景冒烟测试
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy uv run pytest -v
+
+# 本地打包独立可执行文件（产出位于 dist/）
+uv run --with pyinstaller python scripts/build_exe.py
+```
+
+## GitHub Actions & 打包发布
+
+仓库内置两套自动化工作流：
+
+- [ci.yml](.github/workflows/ci.yml)：在 `main` 分支推送和 PR 时，自动运行 `ruff` 检查以及 Linux（Python 3.11 / 3.12 / 3.13）与 Windows（Python 3.13）全量无头测试。
+- [release.yml](.github/workflows/release.yml)：手动触发（`workflow_dispatch`）或推送 `v*` 版本标签时，自动构建 Windows 免安装单文件 `.exe`（`ChemicalContinent-windows-x64.exe`，适合直接拷到教室电脑双击运行）与 Linux 可执行压缩包（`ChemicalContinent-linux-x64.tar.gz`），并在打标签时自动发布到 GitHub Release：
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
 ```
 
 ## 项目结构
