@@ -24,6 +24,8 @@ def build_executable(smoke_test: bool = False) -> Path:
         "--onefile",
         "--name",
         "ChemicalContinent",
+        "--specpath",
+        str(root / "build"),
         "--paths",
         str(root / "src"),
         "--collect-all",

@@ -5,6 +5,8 @@ __pycache__/
 .ruff_cache/
 dist/
 build/
+release-assets/
+*.spec
 *.egg-info/
 .idea/
 .vscode/
